@@ -8,7 +8,7 @@
 
 ---
 
-## <a id="usage-closest"></a>closest
+## <a id="usage-closest"></a>.closest
 
 **Description**
 Travels up the DOM tree from the current element to find the first ancestor that matches the selector.
