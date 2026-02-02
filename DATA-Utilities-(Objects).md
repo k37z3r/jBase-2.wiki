@@ -1,6 +1,6 @@
 * [`mergeObjects`](#usage-mergeObjects) | [`pick`](#usage-pick) | [`omit`](#usage-omit)
 * [`get`](#usage-obj-get) | [`set`](#usage-obj-set)
-* [`findKey`](#usage-findKey) | [`findValue`](#usage-findValue) | [`findAt`](#usage-obj-findAt)
+* [`find.key`](#usage-find-key) | [`find.value`](#usage-find-value) | [`find.at`](#usage-find-at) | [`find.first`](#usage-find-first) | [`find.last`](#usage-find-last)
 
 ---
 
@@ -81,10 +81,7 @@ Creates a new object composed of the object properties that are *not* omitted. T
 const user = { id: 1, name: 'Alice', password: '123' };
 const safeUser = $.data.omit(user, ['password']);
 // Result: { id: 1, name: 'Alice' }
-
 ```
-
-### Deep Access (Dot Notation)
 
 ---
 
@@ -138,83 +135,135 @@ $.data.set(config, 'database.host', 'localhost');
 
 ```
 
-### Search & Retrieval
-
 ---
 
-## <a id="usage-findKey"></a>.findKey
+## <a id="usage-find-at"></a>.find.at
 
 **Description**
-Iterates over the object's properties and returns the **key** of the first element that satisfies the predicate function.
+Returns the n-th entry of an object as a `[key, value]` pair. Supports negative indices to count from the end.
 
 **Parameters**
 
-* `object` (Object): The object to search.
-* `predicate` (Function): The function invoked per iteration `(value, key) => boolean`.
+* `obj` (Object): The object to search.
+* `index` (Number): The 0-based index. Negative numbers count from the back.
 
 **Returns**
 
-* (String|undefined): The key of the matched element, or `undefined`.
+* ([String, Any] | undefined): A tuple containing the key and value, or undefined.
 
 **Example**
 
 ```javascript
-const users = {
-    'u1': { active: false },
-    'u2': { active: true }
-};
-const activeUserId = $.data.findKey(users, (user) => user.active === true);
-// Result: 'u2'
+const data = { a: 1, b: 2, c: 3 };
+const entry = $.data.find.at(data, -1);
+// Result: ['c', 3]
 
 ```
 
 ---
 
-## <a id="usage-findValue"></a>.findValue
+## <a id="usage-find-first"></a>.find.first
 
 **Description**
-Iterates over the object's properties and returns the **value** of the first element that satisfies the predicate function.
+Finds the **first** entry where the key or value matches the query.
 
 **Parameters**
 
-* `object` (Object): The object to search.
-* `predicate` (Function): The function invoked per iteration `(value, key) => boolean`.
+* `obj` (Object): The object to search.
+* `query` (String|Number): The search term.
+* `mode` (String, optional): Comparison mode: `'exact'`, `'contains'`, `'startsWith'`, `'endsWith'`. Default is `'exact'`.
+* `searchBy` (String, optional): Search by `'key'` or `'value'`. Default is `'key'`.
 
 **Returns**
 
-* (Any): The found value, or `undefined`.
+* ([String, Any] | undefined): The first matching `[key, value]` pair.
 
 **Example**
 
 ```javascript
-const scores = { math: 80, english: 95, pe: 60 };
-const topScore = $.data.findValue(scores, (score) => score > 90);
-// Result: 95
+const config = { admin_id: 10, user_id: 20 };
+// Find first entry where key starts with 'user'
+const match = $.data.find.first(config, 'user', 'startsWith', 'key');
+// Result: ['user_id', 20]
 
 ```
 
 ---
 
-## <a id="usage-findAt"></a>.findAt
+## <a id="usage-find-last"></a>.find.last
 
 **Description**
-Retrieves the value at the specific numeric index based on the object's key-value order (equivalent to `Object.values(obj)[index]`).
-*Note: While object key order is generally preserved in modern JS engines, it is not strictly guaranteed for non-integer keys in older environments.*
+Finds the **last** entry where the key or value matches the query. Useful for prioritized overrides or ordered objects.
 
 **Parameters**
 
-* `object` (Object): The object to query.
-* `index` (Number): The zero-based index.
+* `obj` (Object): The object to search.
+* `query` (String|Number): The search term.
+* `mode` (String, optional): `'exact'`, `'contains'`, `'startsWith'`, `'endsWith'`. Default is `'exact'`.
+* `searchBy` (String, optional): `'key'` or `'value'`. Default is `'key'`.
 
 **Returns**
 
-* (Any): The value at that position.
+* ([String, Any] | undefined): The last matching `[key, value]` pair.
 
 **Example**
 
 ```javascript
-const map = { a: 10, b: 20, c: 30 };
-const secondVal = $.data.findAt(map, 1);
-// Result: 20
+const files = { 'script.js': 1, 'style.css': 2, 'main.css': 3 };
+// Find last entry where key ends with '.css'
+const match = $.data.find.last(files, '.css', 'endsWith', 'key');
+// Result: ['main.css', 3]
+
+```
+
+---
+
+## <a id="usage-find-key"></a>.find.key
+
+**Description**
+Finds **all keys** in the object that match the query.
+
+**Parameters**
+
+* `obj` (Object): The object to search.
+* `query` (String): The search term.
+* `mode` (String, optional): `'exact'`, `'contains'`, `'startsWith'`, `'endsWith'`. Default is `'exact'`.
+
+**Returns**
+
+* (String[]): An array of matching keys.
+
+**Example**
+
+```javascript
+const settings = { theme_dark: true, theme_light: false, lang: 'en' };
+const themes = $.data.find.key(settings, 'theme_', 'startsWith');
+// Result: ['theme_dark', 'theme_light']
+
+```
+
+---
+
+## <a id="usage-find-value"></a>.find.value
+
+**Description**
+Finds **all values** in the object that match the query.
+
+**Parameters**
+
+* `obj` (Object): The object to search.
+* `query` (String): The search term.
+* `mode` (String, optional): `'exact'`, `'contains'`, `'startsWith'`, `'endsWith'`. Default is `'exact'`.
+
+**Returns**
+
+* (Any[]): An array of matching values.
+
+**Example**
+
+```javascript
+const roles = { bob: 'admin', alice: 'editor', john: 'admin' };
+const admins = $.data.find.value(roles, 'admin', 'exact');
+// Result: ['admin', 'admin']
 
 ```
