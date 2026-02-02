@@ -26,7 +26,6 @@ $('#container').html('<div class="child">Hello</div>');
 
 ---
 
-
 ## <a id="usage-text"></a>.text
 
 **Description**
