@@ -1,6 +1,6 @@
-[`html`](#usage-html) | [`text`](#usage-text)
+* [`html`](#usage-html) | [`text`](#usage-text)
 
-
+---
 
 ## <a id="usage-html"></a>.html
 
