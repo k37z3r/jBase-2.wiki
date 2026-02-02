@@ -199,10 +199,6 @@ $.data.removeAll(list);
 
 ---
 
-### Retrieval & Search
-
----
-
 ## <a id="usage-findAt"></a>.findAt
 
 **Description**
