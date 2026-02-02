@@ -1,6 +1,6 @@
-[`attr`](#usage-attr) | [`val`](#usage-val)
+* [`attr`](#usage-attr) | [`val`](#usage-val)
 
-
+---
 
 ## <a id="usage-attr"></a>.attr
 
