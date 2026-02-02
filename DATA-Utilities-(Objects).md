@@ -7,30 +7,26 @@
 ## <a id="usage-mergeObjects"></a>.mergeObjects
 
 **Description**
-Recursively merges the properties of the source object into the target object (Deep Merge). Existing properties in the target will be overwritten by properties in the source if they have the same key.
+Recursively merges one or more source objects into a target object (Deep Merge).
+*Note: This modifies the `target` object in place.*
 
 **Parameters**
 
-* `target` (Object): The object to receive properties.
-* `source` (Object): The object providing properties.
+* `target` (Object): The target object to receive properties.
+* `...sources` (Object[]): One or more source objects to merge into the target.
 
 **Returns**
 
-* (Object): The modified target object (or a new merged object, depending on implementation).
+* (Object): The modified target object.
 
 **Example**
 
 ```javascript
-const defaultSettings = { theme: 'dark', notifications: { email: true } };
-const userSettings = { notifications: { email: false, sms: true } };
+const defaults = { app: { theme: 'light', debug: false } };
+const config = { app: { debug: true } };
 
-const final = $.data.mergeObjects(defaultSettings, userSettings);
-/* Result:
-{
-    theme: 'dark',
-    notifications: { email: false, sms: true }
-}
-*/
+$.data.mergeObjects(defaults, config);
+// defaults is now: { app: { theme: 'light', debug: true } }
 
 ```
 
@@ -39,23 +35,23 @@ const final = $.data.mergeObjects(defaultSettings, userSettings);
 ## <a id="usage-pick"></a>.pick
 
 **Description**
-Creates a new object composed of the picked object properties.
+Creates a new object containing *only* the specified keys (Allowlist).
 
 **Parameters**
 
-* `object` (Object): The source object.
-* `keys` (Array<String>): An array of property names to select.
+* `obj` (Object): The source object.
+* `keys` (String[]): An array of keys to keep.
 
 **Returns**
 
-* (Object): A new object containing only the selected properties.
+* (Object): A new object with the selected keys.
 
 **Example**
 
 ```javascript
-const user = { id: 1, name: 'Alice', age: 25, role: 'admin' };
-const publicProfile = $.data.pick(user, ['name', 'role']);
-// Result: { name: 'Alice', role: 'admin' }
+const user = { id: 1, name: 'Alice', role: 'admin' };
+const publicProfile = $.data.pick(user, ['name']);
+// Result: { name: 'Alice' }
 
 ```
 
@@ -64,16 +60,16 @@ const publicProfile = $.data.pick(user, ['name', 'role']);
 ## <a id="usage-omit"></a>.omit
 
 **Description**
-Creates a new object composed of the object properties that are *not* omitted. The opposite of `pick`.
+Creates a new object containing all keys *except* the specified ones (Blocklist).
 
 **Parameters**
 
-* `object` (Object): The source object.
-* `keys` (Array<String>): An array of property names to exclude.
+* `obj` (Object): The source object.
+* `keys` (String[]): An array of keys to remove.
 
 **Returns**
 
-* (Object): A new object without the specified properties.
+* (Object): A new object without the specified keys.
 
 **Example**
 
@@ -81,6 +77,7 @@ Creates a new object composed of the object properties that are *not* omitted. T
 const user = { id: 1, name: 'Alice', password: '123' };
 const safeUser = $.data.omit(user, ['password']);
 // Result: { id: 1, name: 'Alice' }
+
 ```
 
 ---
@@ -88,24 +85,21 @@ const safeUser = $.data.omit(user, ['password']);
 ## <a id="usage-get"></a>.get
 
 **Description**
-Retrieves the value at a nested path of an object using dot notation (e.g., `'user.address.city'`). Safe to use even if intermediate properties don't exist (returns undefined instead of throwing error).
+Safely retrieves a value from a nested object using dot-notation. Returns `undefined` if the path does not exist, preventing runtime errors.
 
 **Parameters**
 
-* `object` (Object): The object to query.
-* `path` (String): The path of the property to get.
-* `defaultValue` (Any, optional): The value returned if the resolved value is `undefined`.
+* `obj` (Object): The object to query.
+* `path` (String): The path as a dot-notation string (e.g., `'user.address.city'`).
 
 **Returns**
 
-* (Any): The resolved value.
+* (Any): The found value or `undefined`.
 
 **Example**
 
 ```javascript
-const data = { user: { profile: { name: 'Bob' } } };
-const name = $.data.get(data, 'user.profile.name'); // 'Bob'
-const age = $.data.get(data, 'user.profile.age', 18); // 18 (default)
+const val = $.data.get(response, 'data.items.0.id');
 
 ```
 
@@ -114,24 +108,24 @@ const age = $.data.get(data, 'user.profile.age', 18); // 18 (default)
 ## <a id="usage-set"></a>.set
 
 **Description**
-Sets the value at a nested path of an object. If a portion of the path doesn't exist, it's created (usually as objects).
+Sets a value deeply within a nested object. It automatically creates missing intermediate objects if the path doesn't exist.
 
 **Parameters**
 
-* `object` (Object): The object to modify.
-* `path` (String): The path of the property to set.
+* `obj` (Object): The object to modify.
+* `path` (String): The path string (e.g., `'settings.theme.color'`).
 * `value` (Any): The value to set.
 
 **Returns**
 
-* (Object): The modified object.
+* (Void): This function mutates the object and returns nothing.
 
 **Example**
 
 ```javascript
 const config = {};
-$.data.set(config, 'database.host', 'localhost');
-// Result: { database: { host: 'localhost' } }
+$.data.set(config, 'database.connection.host', 'localhost');
+// config is now: { database: { connection: { host: 'localhost' } } }
 
 ```
 
