@@ -26,40 +26,42 @@ Explore the comprehensive documentation for all jBase modules.
 ### 🌲 DOM & UI
 Manage your interface with powerful traversal and manipulation tools.
 
-* **[DOM Traversal](DOM-Traversal)**
+* **DOM Traversal**
     * `find`, `closest`, `parent`, `children`, `siblings`, `next`, `prev`...
-* **[DOM Manipulation](DOM-Manipulation)**
+* **DOM Manipulation**
     * `append`, `prepend`, `remove`, `html`, `text`, `wrap`, `replaceWith`...
-* **[Attributes & States](DOM-Attributes)**
+* **Attributes & States**
     * `attr`, `val`, `data`, `checked`, `disabled`, `selected`...
-* **[CSS & Styling](CSS-Styling)**
+* **CSS & Styling**
     * `css`, `addClass`, `removeClass`, `toggleClass`, `hasClass`...
+* and many more...
 
 ### ⚡ Interaction & Effects
 Bring your application to life with events and animations.
 
-* **[Event Handling](Events)**
+* **Event Handling**
     * **Bindings:** `on`, `off`, `trigger`
     * **Mouse/Touch:** `click`, `swipe`, `hover`...
     * **Keyboard:** `keydown`, `pressedkey`...
     * **Forms:** `submit`, `change`, `input`...
-* **[Effects & Animations](Effects)**
+* **Effects & Animations**
     * `fadeIn`, `fadeOut`, `slideDown`, `slideUp`, `slideToggle`...
+* and many more...
 
 ### 🌐 Network
 Communicate with servers easily.
 
-* **[HTTP Client](HTTP-Requests)**
+* **HTTP Client**
     * `get`, `post`, `getText` (Promise-based AJAX wrappers).
 
 ### 🛠 Data Utilities
 Advanced helpers for complex data structures (Immutable & Type-Safe).
 
-* **[Array Utilities](Data-Arrays)**
+* **Array Utilities**
     * **Manage:** `chunk`, `mergeArray`, `add`
     * **Immutable Remove:** `remove.at`, `remove.byMatch`...
     * **Search:** `find.at`, `find.all`, `find.first`...
-* **[Object Utilities](Data-Objects)**
+* **Object Utilities**
     * **Manage:** `mergeObjects`, `pick`, `omit`
     * **Deep Access:** `get` (dot-notation), `set`
     * **Search:** `find.key`, `find.value`, `find.first`...
@@ -69,7 +71,6 @@ Advanced helpers for complex data structures (Immutable & Type-Safe).
 ## 🤝 Contributing & Support
 
 * Found a bug? [Open an Issue](../../issues)
-* Want to contribute? Check out the [Contribution Guidelines](Contributing)
 * Back to Repository: [jBase Repo](../../)
 
 ---
