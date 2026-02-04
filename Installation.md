@@ -19,9 +19,9 @@ Download the `jbase.min.js` file (link above), upload it to your server, and inc
 If you are using a modern stack or server-side rendering (SSR), you can import jBase as a module.
 
 ```bash
-npm install jbase
+npm install @k37z3r/jbase
 # or
-yarn add jbase
+yarn add @k37z3r/jbase
 
 ```
 
