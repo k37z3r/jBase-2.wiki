@@ -68,6 +68,47 @@ Advanced helpers for complex data structures (Immutable & Type-Safe).
 
 ---
 
+## 🖥️ Server-Side Rendering (SSR) & Node.js
+
+jBase is **isomorphic**. You can use the exact same code on the client and the server.
+To use DOM manipulation in Node.js, simply bind jBase to a `jsdom` window instance.
+
+### 1. Install JSDOM (Optional Peer Dependency)
+
+```bash
+npm install jsdom
+```
+
+### 2. Bind to a Virtual Window
+
+Use the `bind` factory to create a jBase instance scoped to a specific request or document.
+
+```javascript
+import { JSDOM } from 'jsdom';
+import { bind } from '@k37z3r/jbase'; // Adjust to your package name
+
+// 1. Create a virtual DOM environment
+const dom = new JSDOM('<!DOCTYPE html><div id="app"></div>');
+const window = dom.window;
+
+// 2. Create a scoped instance of jBase
+const $ = bind(window);
+
+// 3. Manipulate the DOM exactly like in the browser
+$('#app')
+    .addClass('ssr-rendered')
+    .html('<h1>Hello from Node.js!</h1>')
+    .append('<p>This HTML was generated on the server.</p>');
+
+// 4. Output the final HTML string
+console.log(dom.serialize());
+```
+
+> [!NOTE]
+> Browser-only features like animations (`fadeIn`, `slideUp`) or Event Bindings (`click`) are **safely ignored** in Node.js environments to prevent crashes and save resources.
+
+---
+
 ## 🤝 Contributing & Support
 
 * Found a bug? [Open an Issue](../../issues)
