@@ -14,7 +14,7 @@ Download the `jbase.min.js` file (link above), upload it to your server, and inc
 
 ---
 
-## 2. Node.js / Bundlers (Webpack, Vite, Rollup) **coming soon**
+## 2. Node.js / Bundlers (Webpack, Vite, Rollup)
 
 If you are using a modern stack or server-side rendering (SSR), you can import jBase as a module.
 
